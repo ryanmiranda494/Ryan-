@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Uma surpresa pra você 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      background: #ffdde1;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .carta {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 320px;
+      height: 220px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.2);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .carta h2 {
+      color: #ff4d88;
+      margin-bottom: 10px;
+    }
+
+    .carta p {
+      margin: 0;
+      color: #555;
+    }
+
+    .conteudo {
+      display: none;
+      padding: 20px;
+      font-size: 18px;
+      color: #333;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+
+    .topo {
+      font-weight: bold;
+      margin-bottom: 20px;
+      color: #ff4d88;
+    }
+
+    #contador {
+      margin-bottom: 20px;
+      font-weight: bold;
+      color: #ff4d88;
+      font-size: 18px;
+    }
+
+    .heart {
+      position: fixed;
+      top: -10px;
+      color: red;
+      font-size: 20px;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="carta" onclick="abrir()">
+  <h2>💌 Uma cartinha pra você</h2>
+  <p>De: Ryan ❤️</p>
+  <p>Para: Vivian 💖</p>
+</div>
+
+<div class="conteudo" id="msg">
+  <div id="contador"></div>
+</div>
+
+<!-- Player invisível do YouTube para tocar a música -->
+<iframe id="ytplayer" width="0" height="0" 
+src="https://www.youtube.com/embed/GO5FwsblpT8?start=57&autoplay=1&loop=1&playlist=GO5FwsblpT8&controls=0&mute=0" 
+frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+
+<script>
+function abrir() {
+  document.querySelector(".carta").style.display = "none";
+  document.getElementById("msg").style.display = "block";
+
+  document.getElementById("msg").innerHTML +=
+  "<div class='topo'>De: Ryan ❤️<br>Para: Vivian 💖</div>" +
+
+  "Oii amor, tudo bem?? ❤️<br><br>" +
+
+  "O que eu tenho pra te falar não é com palavras bonitas e nem frases chiques… é de coração.<br><br>" +
+
+  "Desde que eu te conheci, minha vida mudou — e mudou completamente pra melhor. As coisas começaram a fluir, tudo ficou mais leve…<br><br>" +
+
+  "Saiba que eu sou muito feliz do seu lado. Você é a pessoa mais importante da minha vida.<br><br>" +
+
+  "Por mais que às vezes a gente discuta, eu sinto que isso só fortalece nossa relação, porque eu sei que em você eu posso confiar.<br><br>" +
+
+  "Eu sei que você não vai me decepcionar, e sei também que o nosso amor é verdadeiro.<br><br>" +
+
+  "Hoje eu posso dizer com certeza: sou o homem mais feliz do mundo todinho 😍<br><br>" +
+
+  "Quero estar do seu lado em tudo, nos seus sonhos, nas suas conquistas… sempre.<br><br>" +
+
+  "Obrigado por ser essa pessoa incrível, e por me mostrar o que é o amor verdadeiro.<br><br>" +
+
+  "Eu te amo muito, minha pretinha 😍💗";
+
+  coracoes();
+  atualizarContador();
+  setInterval(atualizarContador, 1000);
+}
+
+// Contador
+function atualizarContador() {
+  let dataInicio = new Date("2025-12-30 00:00:00");
+  let agora = new Date();
+  let diferenca = agora - dataInicio;
+
+  let dias = Math.floor(diferenca / (1000 * 60 * 60 * 24));
+  let horas = Math.floor((diferenca / (1000 * 60 * 60)) % 24);
+  let minutos = Math.floor((diferenca / (1000 * 60)) % 60);
+  let segundos = Math.floor((diferenca / 1000) % 60);
+
+  document.getElementById("contador").innerHTML =
+    "Estamos juntos há " + dias + " dias, " +
+    horas + " horas, " +
+    minutos + " minutos e " +
+    segundos + " segundos ❤️";
+}
+
+// Corações caindo
+function coracoes() {
+  setInterval(() => {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 5000);
+  }, 300);
+}
+</script>
+
+</body>
+</html>
